@@ -1,0 +1,397 @@
+{
+  "workshopID": "3856686335",
+  "appID": "431960",
+  "release": "V1.0.1",
+  "checkedFrom": "2026-12-15T23:50:35+08:00",
+  "checkedTo": "2026-12-15T23:57:07+08:00",
+  "steamRecord": {
+    "size": "2467491",
+    "timeupdated": "1797345859",
+    "manifest": "6444736175121794811"
+  },
+  "contentRecord": {
+    "manifest": "6444736175121794811",
+    "timeupdated": "1797345859",
+    "latest_timeupdated": "1797345859",
+    "latest_manifest": "6444736175121794811"
+  },
+  "sourceBytes": 1724950,
+  "steamBytes": 2467491,
+  "inventoryStable": true,
+  "namedStreamsFound": 0,
+  "reparsePointsFound": 0,
+  "syntaxCheck": {
+    "node": "v24.18.0",
+    "files": [
+      "art.js",
+      "terminal.js",
+      "scene.js",
+      "player.js"
+    ]
+  },
+  "staticData": {
+    "art": {
+      "wrapper": "window.HarborArt=<strict JSON>; CRLF",
+      "integerCount": 48413,
+      "keys": [
+        "w",
+        "h",
+        "cels",
+        "project",
+        "glass",
+        "beads",
+        "water",
+        "city",
+        "clear",
+        "prism",
+        "lamp",
+        "image"
+      ],
+      "atlas": {
+        "sha256": "1b0c5f076f8ce9a7381008378fe7760e73e3e3544ba7ee73a1f71a383550cf05",
+        "bytes": 848392,
+        "chunks": {
+          "IHDR": 1,
+          "IDAT": 13,
+          "IEND": 1
+        },
+        "size": [
+          960,
+          861
+        ],
+        "mode": "RGB",
+        "crc": "ok",
+        "extraBytes": 0
+      },
+      "cels": {
+        "near": [
+          364,
+          406,
+          71,
+          59,
+          22,
+          518400
+        ],
+        "far": [
+          423,
+          376,
+          76,
+          56,
+          22,
+          610558
+        ],
+        "blink": [
+          600,
+          217,
+          52,
+          42,
+          6,
+          704190
+        ],
+        "breathing": [
+          23,
+          404,
+          57,
+          47,
+          10,
+          717294
+        ],
+        "whale": [
+          296,
+          286,
+          48,
+          52,
+          33,
+          744084
+        ]
+      },
+      "paddingPixels": 108,
+      "nativeExact": true,
+      "celFirstFramesExact": true,
+      "indexBounds": "ok"
+    },
+    "gif": {
+      "sha256": "1b27dd5c3187214bbecead16a9924fcf0e732dfd42a4284b149a50c81889f50b",
+      "version": "GIF89a",
+      "size": [
+        160,
+        160
+      ],
+      "frames": 50,
+      "extensions": {
+        "NETSCAPE2.0": 1,
+        "control": 50
+      },
+      "total_ms": 2000,
+      "delays_ms": {
+        "40": 50
+      },
+      "decodedRGBA": "17ee5e11d96b562a7cb412e8049a5cc86ebe5285118a6a8f0110bb78509b7bb0",
+      "trailerAtEOF": true
+    },
+    "png": {
+      "sha256": "6e4b8c4aeaf633e81f8e42810e22d85de62c56e41bcd06087ddb00b78af4190a",
+      "bytes": 254027,
+      "chunks": {
+        "IHDR": 1,
+        "IDAT": 4,
+        "IEND": 1
+      },
+      "size": [
+        480,
+        270
+      ],
+      "mode": "RGB",
+      "crc": "ok",
+      "extraBytes": 0
+    },
+    "project": {
+      "allCommonSettingsEqualAfterOrderNormalization": true,
+      "settings": [
+        "master",
+        "rate",
+        "hands",
+        "terminal",
+        "whale",
+        "rain",
+        "drops",
+        "water",
+        "city",
+        "blink",
+        "prism",
+        "breathing",
+        "steam",
+        "lamp"
+      ],
+      "theme": {
+        "order": 0,
+        "text": "ui_browse_properties_scheme_color",
+        "type": "color",
+        "value": "0.3176470588235294 0.27450980392156865 0.6392156862745098"
+      },
+      "topChanges": [
+        "title",
+        "description",
+        "tags",
+        "visibility",
+        "preview",
+        "ratingsex",
+        "ratingviolence",
+        "version"
+      ],
+      "rows": 37
+    }
+  },
+  "gifComparison": {
+    "method": "Search left edge x=0..420 with full-height 540-square reference, LANCZOS 160px. Minimize first frame RGB MAE, then measure each frame via channel-centered normalized correlation. Similarity only.",
+    "left": 250,
+    "mae": 14.067434895833333,
+    "min": 0.938411,
+    "max": 0.939958
+  },
+  "browserSamples": [
+    {
+      "browser": "Chrome/158.0.8127.108",
+      "mode": "offline",
+      "navigatorOnline": false,
+      "controlSeconds": 15.55,
+      "rates": [
+        15,
+        60,
+        30
+      ],
+      "cap": 20,
+      "pausedOK": true,
+      "effects": [
+        "hands",
+        "terminal",
+        "whale",
+        "rain",
+        "drops",
+        "water",
+        "city",
+        "blink",
+        "prism",
+        "breathing",
+        "steam",
+        "lamp"
+      ],
+      "initialStorage": {
+        "local": 0,
+        "session": 0,
+        "cookie": 0,
+        "idb": 0,
+        "cache": 0
+      },
+      "finalStorage": {
+        "local": 0,
+        "session": 0,
+        "cookie": 0,
+        "idb": 0,
+        "cache": 0
+      },
+      "staticRGBDiffPixels": 0,
+      "observedResources": [
+        "index.html",
+        "art.js",
+        "terminal.js",
+        "scene.js",
+        "player.js",
+        "data:verified-atlas"
+      ],
+      "responseStatus": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "extraEvents": 0,
+      "replay": {
+        "seed": 24279,
+        "length": 653.7012402378725,
+        "events": 3287,
+        "frames": 19613,
+        "paints": 19602
+      }
+    },
+    {
+      "browser": "Chrome/158.0.8127.108",
+      "mode": "online-blocked",
+      "navigatorOnline": true,
+      "controlSeconds": 15.564,
+      "rates": [
+        15,
+        60,
+        30
+      ],
+      "cap": 20,
+      "pausedOK": true,
+      "effects": [
+        "hands",
+        "terminal",
+        "whale",
+        "rain",
+        "drops",
+        "water",
+        "city",
+        "blink",
+        "prism",
+        "breathing",
+        "steam",
+        "lamp"
+      ],
+      "initialStorage": {
+        "local": 0,
+        "session": 0,
+        "cookie": 0,
+        "idb": 0,
+        "cache": 0
+      },
+      "finalStorage": {
+        "local": 0,
+        "session": 0,
+        "cookie": 0,
+        "idb": 0,
+        "cache": 0
+      },
+      "staticRGBDiffPixels": 0,
+      "observedResources": [
+        "index.html",
+        "art.js",
+        "terminal.js",
+        "scene.js",
+        "player.js",
+        "data:verified-atlas"
+      ],
+      "responseStatus": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "extraEvents": 0
+    }
+  ],
+  "independentBuild": {
+    "versions": {
+      "python": "3.13.5",
+      "pillow": "11.1.0",
+      "numpy": "2.1.3",
+      "scipy": "1.15.3"
+    },
+    "outputs": {
+      "art.js": "4c0fa405bc5dfc333bcdaa3ab8ec5634f8e856508b25747800067ca118509393",
+      "preview.png": "6e4b8c4aeaf633e81f8e42810e22d85de62c56e41bcd06087ddb00b78af4190a"
+    }
+  },
+  "comparison": [
+    {
+      "file": "art.js",
+      "result": "一致",
+      "localBytes": 1447787,
+      "steamBytes": 1447787,
+      "localSHA256": "4c0fa405bc5dfc333bcdaa3ab8ec5634f8e856508b25747800067ca118509393",
+      "steamSHA256": "4c0fa405bc5dfc333bcdaa3ab8ec5634f8e856508b25747800067ca118509393"
+    },
+    {
+      "file": "index.html",
+      "result": "一致",
+      "localBytes": 877,
+      "steamBytes": 877,
+      "localSHA256": "0669592d0fe9c6c3a7163775dc0862519c9efcce49aa92d93f9ab304ee3cecb8",
+      "steamSHA256": "0669592d0fe9c6c3a7163775dc0862519c9efcce49aa92d93f9ab304ee3cecb8"
+    },
+    {
+      "file": "player.js",
+      "result": "一致",
+      "localBytes": 3616,
+      "steamBytes": 3616,
+      "localSHA256": "a567ce43d0ea8ae31ce68c45ee16dd90e6665b471a55ba6d1459c0273298af81",
+      "steamSHA256": "a567ce43d0ea8ae31ce68c45ee16dd90e6665b471a55ba6d1459c0273298af81"
+    },
+    {
+      "file": "preview.gif",
+      "result": "仅订阅",
+      "localBytes": null,
+      "steamBytes": 993450,
+      "localSHA256": null,
+      "steamSHA256": "1b27dd5c3187214bbecead16a9924fcf0e732dfd42a4284b149a50c81889f50b"
+    },
+    {
+      "file": "preview.png",
+      "result": "仅本地",
+      "localBytes": 254027,
+      "steamBytes": null,
+      "localSHA256": "6e4b8c4aeaf633e81f8e42810e22d85de62c56e41bcd06087ddb00b78af4190a",
+      "steamSHA256": null
+    },
+    {
+      "file": "project.json",
+      "result": "内容变化",
+      "localBytes": 2537,
+      "steamBytes": 5655,
+      "localSHA256": "29141dd72b043a761afe44326fb70190feef9d6c582d875e1a9ac3bfd44c0835",
+      "steamSHA256": "ae67fd4992a63b966b48c959b2c17bf5a896d742e07d5be0f40badaa182060d4"
+    },
+    {
+      "file": "scene.js",
+      "result": "一致",
+      "localBytes": 9643,
+      "steamBytes": 9643,
+      "localSHA256": "e0772909e820d64b216af00612f4577dc110b111797eaed892028d417618f2b4",
+      "steamSHA256": "e0772909e820d64b216af00612f4577dc110b111797eaed892028d417618f2b4"
+    },
+    {
+      "file": "terminal.js",
+      "result": "一致",
+      "localBytes": 6463,
+      "steamBytes": 6463,
+      "localSHA256": "6e819ed51f5e756ba08af68d6b503601bd357a273eb916a312764976c97fe68d",
+      "steamSHA256": "6e819ed51f5e756ba08af68d6b503601bd357a273eb916a312764976c97fe68d"
+    }
+  ]
+}
