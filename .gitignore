@@ -1,0 +1,16 @@
+# Keep original art and generated copies out of Git.
+runtime/art.js
+runtime/preview.*
+src/source/
+src/checks/
+src/work/
+src/wallpaper/
+__pycache__/
+*.py[cod]
+.venv/
+*.zip
+*.gif
+*.png
+*.mp4
+.DS_Store
+Thumbs.db
