@@ -2,7 +2,7 @@
 
 [返回作品主页](../README.md) · [查看审计记录](../audit/Workshop-Integrity.md)
 
-[pack.py](tools/pack.py) 将原画、原生像素帧和区域索引合成一个 `art.js`。[hands.py](tools/hands.py) 生成两组手部姿态，[eye.py](tools/eye.py) 生成眨眼帧，[glass.py](tools/glass.py) 限定雨景范围。四个文件均保留本地 V1.0.1 原始字节。运行壁纸时不调用这些工具。
+[pack.py](tools/pack.py) 将原画、原生像素帧和区域索引合成一个 `art.js`。[hands.py](tools/hands.py) 生成两组手部姿态，[eye.py](tools/eye.py) 生成眨眼帧，[glass.py](tools/glass.py) 限定雨景范围。四个文件均保留本地 V1.0.2 原始字节。运行壁纸时不调用这些工具。
 
 ## 构建所需输入
 
@@ -29,16 +29,16 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\src\wallpaper\art.js
 
 ## 图集格式
 
-`art.js` 是一行 `window.HarborArt=<JSON>;`，发布版本行尾为 CRLF。对象中的 `image` 为一张 960 × 861 的 RGB PNG。图集前 540 行是原始画面，其后按像素顺序排列 93 帧，末尾 108 个像素补零。每组 `cels` 依次给出左边界、上边界、宽、高、帧数、起始像素偏移。
+`art.js` 是一行 `window.HarborArt=<JSON>;`，发布版本行尾为 CRLF。对象中的 `image` 为一张 960 × 886 的 RGB PNG。图集前 540 行是原始画面，其后按像素顺序排列 93 帧，末尾 458 个像素补零。每组 `cels` 依次给出左边界、上边界、宽、高、帧数、起始像素偏移。
 
 | 组 | 帧大小 | 帧数 | 起始偏移 |
 | --- | --- | ---: | ---: |
-| near | 71 × 59 | 22 | 518400 |
-| far | 76 × 56 | 22 | 610558 |
-| blink | 52 × 42 | 6 | 704190 |
-| breathing | 57 × 47 | 10 | 717294 |
-| whale | 48 × 52 | 33 | 744084 |
+| near | 80 × 59 | 22 | 518400 |
+| far | 80 × 60 | 22 | 622240 |
+| blink | 52 × 42 | 6 | 727840 |
+| breathing | 57 × 47 | 10 | 740944 |
+| whale | 48 × 52 | 33 | 767734 |
 
 `project` 是场景像素与 104 × 136 虚拟编辑器之间的像素映射。`glass`、`beads`、`water`、`city` 限定玻璃和海湾动效。`clear` 用来恢复蒸汽遮住的底色，`prism` 与 `lamp` 标记发饰和灯光区域。
 
-本次独立构建输出的 `art.js` 摘要为 `4c0fa405bc5dfc333bcdaa3ab8ec5634f8e856508b25747800067ca118509393`。换行方式和 PNG 编码环境可能影响文件摘要。检查订阅副本时须比较原始字节，不要先改写换行。
+本次独立构建输出的 `art.js` 摘要为 `4c816236c9dec0eff0bf301ee7c72ea7b92c6e12f2a27b034d41285208916008`。换行方式和 PNG 编码环境可能影响文件摘要。检查订阅副本时须比较原始字节，不要先改写换行。

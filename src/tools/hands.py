@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'source'
-CROPS=((364,406,435,465),(423,376,499,432))
+CROPS=((355,406,435,465),(419,376,499,436))
 # One set of hand-traced silhouette runs per digit. The upper and lower ink
 # coordinates are inclusive. Keep keyboard highlights out of the outlines.
 def strip(x,top,bottom):
@@ -20,27 +20,88 @@ NEAR=[
  strip(381,'447 445 443 440 437 435 434 433 432 431 430 429 428 427 426 425 425 424 424 424 424 424 424 424 425 425 425 426 426 426 427 427 427 427 428',
            '449 450 450 450 449 449 447 446 445 443 442 441 440 439 438 437 436 435 435 434 433 433 434 434 434 434 435 435 435 436 436 436 436 437 437'),
  strip(387,'451 450 449 448 447 446 445 445 444 443 442 442 441 440 440 439 439 438 438 438 438 438 438 438 438 438 438 438 438 439 439 439 439 439 439 439 439',
-           '453 454 455 455 454 453 453 453 452 452 452 451 451 450 450 450 449 449 448 448 448 448 448 448 448 448 448 449 449 449 449 450 450 451 451 452 453')]
+           '453 454 454 454 454 453 453 453 452 452 452 451 451 450 450 450 449 449 448 448 448 448 448 448 448 448 448 449 449 449 449 450 450 451 451 452 453')]
 FAR=[
  strip(432,'410 408 406 403 401 399 397 396 395 394 393 392 391 391 390 389 389 388 387 386 385 385 385 385 385 386 386 386 386 386',
            '413 414 414 413 413 412 411 410 409 407 405 404 403 402 401 400 399 399 398 397 396 395 395 394 394 393 393 393 393 393'),
  strip(440,'414 412 410 408 406 404 402 401 400 400 399 398 397 396 396 395 395 394 394 394 394 394 393 393 393 393 393 393 393 393 393',
            '417 418 418 418 417 417 416 415 413 411 410 409 408 407 406 406 405 404 403 403 403 403 403 403 403 403 403 403 403 403 403'),
  strip(455,'417 416 415 415 415 414 414 413 413 413 413 412 412 411 411 411 411 411 411 411 411 411 411 411 411 411 411 411 410 410 410 410',
-           '422 422 423 423 423 423 423 423 423 423 422 422 422 422 422 422 421 421 421 421 421 421 421 421 421 421 421 422 422 422 422 423')]
+           '422 422 423 423 423 423 423 423 423 423 423 422 422 422 422 422 421 421 421 421 421 421 421 421 421 421 421 422 422 422 422 423')]
 # pad, DIP, PIP, base projected onto x; flexion is measured in logical pixels
 JOINTS=(((378,384,392,404),(383,390,398,412),(390,398,406,418)),
         ((434,440,447,460),(442,449,456,469),(457,463,471,484)))
-# quadrilaterals derived from local key rows, clipped under the finger cels
-KEYS=(((376,444,7),(382,450,7),(389,455,8)),((433,414,6),(442,418,7),(457,423,9)))
+# Native, inclusive scanlines of each physical switch: crown, highlight, bevel,
+# then exposed face. Side walls end at the fixed lip of the next row. Apertures
+# are traced on the keyboard, not centered on a moving fingertip.
+def cap(y,rows):
+    return tuple((y+j,*map(int,pair.split(':'))) for j,pair in enumerate(rows.split()))
+
+CAPS=(
+    (cap(442,'364:375 363:376 360:376 359:376 358:376 363:375 367:374 367:373 367:372 367:370 367:368'),
+     cap(450,'374:384 371:385 369:385 369:385 369:385 374:385 377:384 377:383 377:382 377:380 377:378 377:377'),
+     cap(453,'394:403 389:405 388:405 388:405 388:404 393:403 397:402 397:401 397:400 397:398')),
+    (cap(409,'432:433 430:436 429:437 427:437 425:436 424:435 424:433 430:432'),
+     cap(418,'441:451 440:453 441:453 442:453 443:453 445:452 447:451 448:450'),
+     cap(423,'454:465 453:465 451:465 450:464 451:464 452:464 454:463 454:462 456:461 457:460'))
+)
+# The foreground hand cuts across the front-left of the distant keyboard.
+# Do not infer this edge from key colour: it includes dark outline pixels.
+PALM_RIGHT=(423,423,429,436,438,439,441,441,443,445,446,447,448,450,452,453,454,455,456,457,458,459,460,462)
+def palm(X,Y):
+    n=np.clip(Y-414,0,len(PALM_RIGHT)-1)
+    return (Y>=414)&(X<=np.asarray(PALM_RIGHT)[n])
+
+def footprint(X,Y,rows):
+    dst=np.zeros_like(X,bool)
+    for y,left,right in rows:
+        dst|=(Y==y)&(X>=left)&(X<=right)
+    return dst
+
+def key_layer(clean,area,depth):
+    """Translate the whole sprite in one blit, exposing only the dark switch
+    well above it. Fixed foreground occlusion is resolved at the destination.
+    No per-texel displacement, wrapping, brightness animation or interpolation.
+    """
+    if depth==0:return clean.copy()
+    yy,xx=np.nonzero(area)
+    assert yy.max()+depth<len(clean)
+    out=clean.copy()
+    # Each column is continuous. The bottom is where a fixed neighbouring
+    # cap or the recess hides this switch. Its top line moves with the cap.
+    cols=np.unique(xx)
+    ceiling=area.argmax(axis=0)
+    floor=len(area)-1-area[::-1].argmax(axis=0)
+    assert np.all(area.sum(axis=0)[cols]==floor[cols]-ceiling[cols]+1)
+    for k in range(depth):
+        row=ceiling[cols]+k
+        valid=row<=floor[cols]
+        # Two stepped wall shades catch the same desk light as the key.
+        # Derive this cutaway from its own column, not a flat black slit.
+        xs=cols[valid]
+        grade=np.clip(clean[ceiling[xs],xs,1]//44,0,4)
+        ramp=((39,24,89),(48,28,105),(59,34,122),(68,39,137),(77,45,152))
+        out[row[valid],xs]=np.asarray(ramp)[np.minimum(grade+k,4)]
+    moving_y=yy+depth
+    visible=moving_y<=floor[xx]
+    out[moving_y[visible],xx[visible]]=clean[yy[visible],xx[visible]]
+    # An edge-on sliver of the switch well stays between neighbouring rows
+    # when the last highlight disappears under a foreground key.
+    bottom=floor[cols]
+    rim=(out[bottom,cols,1]>105)&(clean[bottom+1,cols,1]>85)
+    out[bottom[rim],cols[rim]]=(113,68,176)
+    return out
+
 STEPS=(-2,-1,1,2,3,2,1)
-def hand(src,side):
+TRAVEL=(0,0,0,1,2,1,0)
+
+def hand(src,side,inspect=None):
     l,t,r,b=CROPS[side]
     ref=np.array(Image.open(src/'wallpaper_native.png').convert('RGB').crop((l,t,r,b)))
     pack=[Image.fromarray(ref)]
     skin=[NEAR,FAR][side]
     Y,X=np.indices(ref.shape[:2]);Y+=t;X+=l
-    owner=(Y<416+.65*(X-430)) if side else (Y>=416+.65*(X-430))
+    covered=palm(X,Y) if side else np.zeros_like(X,bool)
     # The three silhouettes are always painted in the same order. Where a pad
     # uncovers a key, continue that key's purple ramp, not a neighbouring finger.
     mask=np.zeros_like(X,bool)
@@ -66,21 +127,24 @@ def hand(src,side):
                 if not side and x>=402:shade=(50,30,103)
                 clean[z-t-1:z-t+1,x-l]=shade
                 if x-off>1:clean[a-t:a-t+2,x-l]=(60,35,112) if side else (61,34,113)
-    # The keyboard plate is only seen through the few pixels a fingertip vacates.
-    for finger in range(3):
-        kx,ky,kw=KEYS[side][finger]
-        slope=Y-ky-.15*(X-kx)
-        key=(abs(X-kx+1.30*(Y-ky))<kw)&(slope>=-2.3)&(slope<3.6)
+    # Reconstruct the under-finger edge of each crown using only samples of
+    # the same key. Never copy the adjacent key or the foreground hand.
+    surfaces=[footprint(X,Y,rows) for rows in CAPS[side]]
+    assert np.max(np.sum(surfaces,axis=0))==1
+    for area in surfaces:
+        visible=area&~mask&~covered
+        ys,xs=np.nonzero(visible)
+        for y,x in zip(*np.nonzero(area&mask)):
+            j=np.argmin((ys-y)**2*3+(xs-x)**2)
+            clean[y,x]=clean[ys[j],xs[j]]
+    for finger,area in enumerate(surfaces):
         for frame,level in enumerate(STEPS):
             release=frame>4
-            out=clean.copy()
-            if level>0:
-                dep=1 if level<3 else 2
-                under=key&np.roll(key,dep,axis=0)
-                out[under]=np.roll(clean,dep,axis=0)[under]
-                out[key&~under]=np.rint(clean[key&~under]*.76)
-                shadow=under&(slope<level+1)&(abs(X-kx)<6)
-                out[shadow]=np.rint(out[shadow]*(1-.047*level))
+            depth=TRAVEL[frame]
+            out=key_layer(clean,area,depth)
+            if inspect is not None:
+                plate=out.copy()
+                ink=np.zeros_like(X,bool)
             edge={}
             for d,trace in enumerate(skin):
                 # Passive fingers are resting, with a very small sympathetic
@@ -97,16 +161,22 @@ def hand(src,side):
                     j=a-t;h=z-a+1;i=x-l
                     # The mid finger slides over the rear one. Paint the revealed
                     # shadow at the junction instead of dragging a sliver of key.
-                    if d==0:edge[x]=z+u
+                    if d==0:edge[x]=(z+u,u)
                     if d==1 and x in edge and x>=trace[0][0]+6:
-                        far=edge[x];rim=a+u-1
+                        far,shift=edge[x];rim=a+u-1
+                        if not (shift or u):
+                            rim=far
                         if rim>far:
                             out[far-t+1:rim-t+1,i]=(224,123,153)
                         if rim!=far and a-t+u>1:
                             out[rim-t,i]=(139,49,69) if not side else (107,39,65)
                             if rim>far+1:out[rim-t-1,i]=(183,83,104)
+                    if inspect is not None:
+                        ink[j+u:j+u+h,i]=True
                     out[j+u:j+u+h,i]=ref[j:j+h,i]
-            out[~owner]=ref[~owner]
+            out[covered]=ref[covered]
+            if inspect is not None:
+                inspect(finger,frame,area,clean,plate,ink,covered,out,ref)
             pack.append(Image.fromarray(out))
     return l,t,pack
 def proof(src):

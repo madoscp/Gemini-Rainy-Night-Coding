@@ -73,7 +73,9 @@
         const lead=Math.min(.50*from,(first?.192:.121)*cycle);
         const fall=Math.min(lead*.845,Math.max(.066,(height+depth)*.024)*(.995+.04*(cycle-.93)));
         const span=Math.min(to*.495,(to>.42?.152:.124)*cycle);
-        const hold=Math.min(span-.078,e.enter?.048:.028+(e.pace-.88)*.050);
+        // Including the rounded descent and rebound, the deepest cel must
+        // remain visible for a full 15 Hz sample, even in a fast burst.
+        const hold=Math.max(.042,Math.min(span-.078,e.enter?.048:.028+(e.pace-.88)*.050));
         e.motion={height,depth,lead,fall,hold,span};
       }
     }

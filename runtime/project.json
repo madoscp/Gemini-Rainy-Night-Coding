@@ -1,6 +1,6 @@
 {
 	"contentrating" : "Everyone",
-	"description" : "🌧️ 哈基米 · 雨夜编程 | Gemini · Rainy Night Coding\n\n窗外细雨绵绵，远处的城市灯火倒映在海面上。\nRain falls softly outside, while distant city lights shimmer across the bay.\n\n一杯热咖啡，一只熟睡的小猫，还有正在认真敲代码的哈基米。\nA warm cup of coffee, a sleeping kitten, and Gemini quietly writing code.\n\n今晚，她似乎正在为一只小鲸鱼编写属于它的世界。\nTonight, she seems to be coding a little world for a tiny whale.\n\n希望这份宁静能够陪伴你度过每一个学习、工作或放松的夜晚。\nMay this peaceful little scene keep you company while you study, work, or unwind.\n\n\n✨ 动态效果 | Features\n\n⌨️ 自然的双手打字动作，与屏幕代码实时同步。\nNatural typing animations synchronized with the code on screen.\n\n🌧️ 窗外飘落的雨丝与沿玻璃缓慢滑落的水珠。\nFalling rain and water droplets gently sliding down the window.\n\n🌃 城市灯光与海湾中微微荡漾的倒影。\nTwinkling city lights and shimmering reflections across the bay.\n\n🐱 自然眨眼、星形发饰微光与熟睡小猫的轻微呼吸。\nNatural blinking, sparkling star accessories, and a gently breathing kitten.\n\n☕ 缓缓升起的咖啡蒸汽与柔和的暖色灯光。\nRising coffee steam and soft, warm lighting.\n\n🐳 还有一只会在屏幕里游动、喷水的小鲸鱼。\nAnd a tiny whale that moves and spouts water inside the monitor.\n\n\n⚙️ 技术信息 | Technical Details\n\n• 4K UHD（3840×2160）| 16:9\n• 高精细像素艺术 | High-detail Pixel Art\n• 960×540 原生像素网格，4倍整数放大。\n  Native 960×540 pixel grid with 4× integer scaling.\n• 支持 15 / 30 / 60 FPS，默认 30 FPS。\n  Supports 15 / 30 / 60 FPS, with 30 FPS as default.\n• 12 项可独立开关的动态效果。\n  12 individually customizable animation effects.\n• 本地 Canvas 2D 实时渲染。\n  Real-time local Canvas 2D rendering.\n• 无背景音乐，适合专注学习和工作。\n  No background music, ideal for studying and working.\n\n\n🔒 安全与隐私 | Security & Privacy\n\n所有运行资源均随壁纸提供，无需联网。\nAll runtime resources are included and work offline.\n\n不包含 EXE 可执行文件，无需安装额外程序。\nNo EXE files or additional software installation required.\n\n本作品使用 AI 辅助创作，动态效果通过程序实现。\nThis artwork was created with AI assistance, with animations implemented through code.\n\n\n💜 如果你喜欢这张壁纸，欢迎点赞、收藏和留言。\nIf you enjoy this wallpaper, please consider rating it, adding it to your favorites, or leaving a comment.\n\n感谢你的支持！\nThank you for your support!\n\nVersion 1.0.1",
+	"description" : "V1.0.2 · 动画细节优化与问题修复\nAnimation Improvements & Bug Fixes\n\n修复敲击键盘时部分键帽像素未随按压移动的问题。\nFixed an issue where only part of a keycap moved during typing.\n\n优化手指与键帽的接触、按压和回弹表现。\nImproved finger contact, key travel and release animations.\n\n修复低帧率下偶尔跳过完整按压动作的问题。\nFixed occasional missed keypress animations at low frame rates.\n\n修复雨景在特定时间点出现的重复帧与跳帧问题。\nFixed occasional repeated and skipped frames in rain animations.\n\n修复动画总开关对扩展动效的控制问题。\nFixed master toggle behavior for animation extensions.\n\n保持原有画质、像素网格及构图。\nOriginal visual quality, pixel grid and composition are preserved.",
 	"file" : "index.html",
 	"general" : 
 	{
@@ -148,6 +148,8 @@
 	"tags" : [ "Anime" ],
 	"title" : "哈基米 · 雨夜编程 | Gemini · Rainy Night Coding [4K Pixel Art]",
 	"type" : "web",
-	"version" : 0,
-	"visibility" : "public"
+	"version" : 1,
+	"visibility" : "public",
+	"workshopid" : "3856686335",
+	"workshopurl" : "steam://url/CommunityFilePage/3856686335"
 }

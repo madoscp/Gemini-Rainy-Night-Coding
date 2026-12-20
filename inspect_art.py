@@ -1,4 +1,4 @@
-"""Inspect the V1.0.1 art payload without evaluating any JavaScript. Standard library only."""
+"""Inspect the V1.0.2 art payload without evaluating any JavaScript. Standard library only."""
 import argparse
 import base64
 import hashlib
@@ -24,12 +24,12 @@ def numbers(value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("file", type=Path, help="Path to the subscribed art.js")
+    parser.add_argument("file", type=Path, help="Path to the V1.0.2 art.js")
     source = parser.parse_args().file
-    require(source.stat().st_size == 1447787, "Not the audited file size")
+    require(source.stat().st_size == 1448163, "Not the audited file size")
     raw = source.read_bytes()
-    require(hashlib.sha256(raw).hexdigest() == "4c0fa405bc5dfc333bcdaa3ab8ec5634f8e856508b25747800067ca118509393",
-            "Not the audited V1.0.1 digest")
+    require(hashlib.sha256(raw).hexdigest() == "4c816236c9dec0eff0bf301ee7c72ea7b92c6e12f2a27b034d41285208916008",
+            "Not the audited V1.0.2 digest")
     head = b"window.HarborArt="
     art = json.loads(raw[len(head):-3].decode("ascii"))
     encoded = json.dumps(art, separators=(",", ":")).encode("ascii")
@@ -53,7 +53,7 @@ def main():
         if name == b"IEND":
             break
     require(chunks == [b"IHDR"] + [b"IDAT"] * 13 + [b"IEND"] and pos == len(png), "Unexpected PNG layout")
-    require(struct.unpack_from(">II", png, 16) == (960, 861), "Wrong atlas size")
+    require(struct.unpack_from(">II", png, 16) == (960, 886), "Wrong atlas size")
     print("PASS  Single JSON assignment, 48413 integers, one PNG atlas")
     print("PNG SHA-256", hashlib.sha256(png).hexdigest())
     for group, (_, _, width, height, count, offset) in art["cels"].items():
@@ -62,4 +62,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

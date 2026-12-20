@@ -42,7 +42,7 @@
     if(pending){
       const flags={};
       for(const k of S.keys)flags[k]=opts.master&&opts[k];
-      view.set(flags);view.paint(time,true);pending=false;
+      view.set(flags,opts.master);view.paint(time,true);pending=false;
     }
     if(view.active&&!frozen()){
       previous=performance.now();
@@ -89,6 +89,6 @@
     ready,
     status:()=>({time,ticks,painted:view?view.paints:0,submitted:view?view.submittedPixels:0,
       fps:limit(),paused:frozen(),scheduled:!!(raf||timer),enabled:!!(view&&view.active)}),
-    addLocalPass(fn){if(typeof fn!=='function')throw new TypeError('Expected pixel pass');return ready.then(()=>view.addPass(fn));}
+    addLocalPass(fn){if(typeof fn!=='function')throw new TypeError('Expected pixel pass');return ready.then(()=>{view.addPass(fn);sync(true);});}
   });
 })();

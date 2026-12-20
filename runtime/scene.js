@@ -22,15 +22,16 @@
     ctx.imageSmoothingEnabled=false;
     const screen=ctx.createImageData(W,H),dst=new Uint32Array(screen.data.buffer);
     const fx={},cache=Object.create(null),passes=[];
-    let reset=true,active=true,paints=0,submitted=0,L,T,R,B;
+    let reset=true,active=true,allowPasses=true,paints=0,submitted=0,L,T,R,B;
     function dirty(l,t,r,b){L=Math.min(l,L);R=Math.max(r,R);T=Math.min(t,T);B=Math.max(b,B)}
     function tick(key,id){
       if(!reset&&cache[key]===id)return false;
       cache[key]=id;return true;
     }
-    function set(flags){
-      active=!!passes.length;
-      for(const k of keys){fx[k]=!!flags[k];if(fx[k])active=true}
+    function set(flags,master=true){
+      allowPasses=!!master;
+      active=allowPasses&&passes.length>0;
+      for(const k of keys){fx[k]=allowPasses&&!!flags[k];if(fx[k])active=true}
       reset=true;
     }
     set(Object.fromEntries(keys.map(k=>[k,true])));
@@ -89,12 +90,16 @@
       if(!sky[i]||a<.006)return;
       mark(i);dst[i]=mix(dst[i],c,a);
     }
-    function glass(t){
+    // Tolerate sub-ms rounding of the rAF clock exactly at a frame boundary.
+    const sample=(t,hz)=>Math.floor((t+.00075)*hz);
+    function glass(frame,rate){
+      const t=frame/rate;
       // Previous streaks only, never resample the still or displace solid objects.
       for(let j=0;j<amount;j++){let i=touched[j];hit[i]=0;dst[i]=base[i]}
       amount=0;
       if(fx.water){
-        const q=Math.floor(t*14)/14;
+        // Convert integer ticks directly: (61 / 14) * 14 can round below 61.
+        const q=Math.floor(frame*14/rate)/14;
         for(let j=0;j<art.water.length;j++){
           const i=art.water[j],x=i%W,y=(i/W)|0;
           const f=Math.sin(y*1.23+x*.15-q*1.77)+.55*Math.sin(q*2.25+x*.35+y*.58);
@@ -193,11 +198,11 @@
       L=W;T=H;R=B=0;
       if(reset){dst.set(base);dirty(0,0,W,H);amount=0;hit.fill(0)}
       if(fx.rain||fx.drops||fx.city||fx.water){
-        const rate=fx.rain?30:fx.drops?24:fx.water?14:5,q=Math.floor(t*rate);
-        if(tick('weather',q))glass(q/rate);
+        const rate=fx.rain?30:fx.drops?24:fx.water?14:5,q=sample(t,rate);
+        if(tick('weather',q))glass(q,rate);
       }
-      if(fx.steam&&tick('steam',Math.floor(t*18)))plume(cache.steam);
-      if(fx.lamp&&tick('lamp',Math.floor(t*8)))lamp(cache.lamp);
+      if(fx.steam&&tick('steam',sample(t,18)))plume(cache.steam);
+      if(fx.lamp&&tick('lamp',sample(t,8)))lamp(cache.lamp);
       if(fx.blink)emit('blink',eyelid(t));
       if(fx.whale)emit('whale',1+Math.floor((t*.304+.017*Math.sin(t*1.88))%1*32));
       if(fx.breathing)emit('breathing',Math.round(4.5-4.5*Math.cos(t*2.24+.17*Math.sin(t*2.26)+.24*Math.sin(t*.47))));
@@ -207,11 +212,11 @@
         if(tick('prism',k))facet(k);
       }
       score.paint(t,fx,emit,dirty,reset);
-      for(let k=0;k<passes.length;k++)passes[k](t,dst,base,dirty,reset);
+      if(allowPasses)for(let k=0;k<passes.length;k++)passes[k](t,dst,base,dirty,reset);
       if(R>L&&B>T){ctx.putImageData(screen,0,0,L,T,R-L,B-T);paints++;submitted+=(R-L)*(B-T)}
       reset=false;
     }
-    return {paint,set,addPass(fn){passes.push(fn);active=true;reset=true},
+    return {paint,set,addPass(fn){passes.push(fn);active=allowPasses;reset=true},
       get active(){return active},get paints(){return paints},get submittedPixels(){return submitted},
       score};
   }

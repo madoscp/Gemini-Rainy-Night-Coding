@@ -8,8 +8,8 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 MANIFESTS = {
-    "steam": ("audit/Steam_SHA256SUMS.txt", "181b395114f61945792cc0520d66ab3d8c3b4d9bb3260d4c1d699daf616143ac"),
-    "local": ("SHA256SUMS.txt", "41ce36a1b63a458c68c9654b1a211d65ed66dd3df380fa0b5754d564586eb262"),
+    "steam": ("audit/Steam_SHA256SUMS.txt", "ad993f2c7bf939fad770d0eb8293a7aeb87b10deef8c4dbc54495bf3cb3a28f3"),
+    "local": ("SHA256SUMS.txt", "cf30eb35da806165d18922ba3b0f4025417c0d5978d6fac392a2a6f4a3ddbdf5"),
 }
 RUNTIME = {"art.js", "index.html", "scene.js", "terminal.js", "player.js", "project.json"}
 
@@ -77,7 +77,7 @@ def verify(folder, mode):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path, help="Folder containing the wallpaper index.html")
-    parser.add_argument("--local", action="store_true", help="Check the author's V1.0.1 build instead of Steam")
+    parser.add_argument("--local", action="store_true", help="Check the author's V1.0.2 build instead of Steam")
     args = parser.parse_args()
     try:
         return verify(args.folder, "local" if args.local else "steam")
@@ -88,4 +88,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-
